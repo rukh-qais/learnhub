@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api, { errorText } from "../services/api.js";
 import CourseForm from "../components/CourseForm.jsx";
+import EnrollButton from "../components/EnrollButton.jsx";
 
 export default function CourseDetail({ user }) {
   const { id } = useParams();
@@ -45,6 +46,9 @@ export default function CourseDetail({ user }) {
       <h2>{title}</h2>
       <p className="text-muted">{category} | By {course.instructor?.name} | Rs. {price}</p>
       <p>{description}</p>
+
+      <EnrollButton courseId={id} user={user} />
+
       {owner && (
         <>
           <h5 className="mt-4">Edit course</h5>
